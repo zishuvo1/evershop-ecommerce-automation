@@ -1,0 +1,36 @@
+Test Case ID,Test Scenario,Pre-condition,Test Steps,Expected Result,Actual Result,Status,Comments
+TC100,Search for “Nike React”,User on homepage,"1. Open homepage.
+2. Type “Nike React” in search bar.
+3. Press Enter.",Search results display Nike React products.,Nike React products displayed.,Pass,
+TC101,Open first product details,Search results visible,1. Click first product in results.,Product details page opens.,Page opens correctly.,Pass,
+TC102,Add Size M + Pink color to cart,Product details page open,"1. Select Size M.
+2. Select Color Pink.
+3. Click Add to Cart.
+4. Open Cart and verify.",Cart shows Size M + Pink exactly.,Cart shows Size M + Black instead of Pink.,Fail,Bug002
+TC103,Add Size L + Purple color to cart,Product details page open,"1. Select Size L.
+2. Select Color Purple.
+3. Click Add to Cart.
+4. Open Cart and verify.",Cart shows Size L + Purple exactly.,Cart shows Size L + Black instead of Purple.,Fail,Bug002
+TC104,Add Size S + Black color to cart,Product details page open,"1. Select Size S.
+2. Select Color Black.
+3. Click Add to Cart.
+4. Verify Cart.",Cart shows Size S + Black correctly.,Works correctly.,Pass,
+TC105,Verify cart icon updates count,Items added,1. Observe cart icon.,Icon count equals total items added.,Count updates correctly.,Pass,
+TC106,Verify cart shows all items,Items added,"1. Open Cart.
+2. Verify all items with size/color.",All added items visible with correct details.,"Shows items, some color mismatches.",Partial Pass,See Bug002
+TC107,Verify total price calculation,Cart visible,"1. Sum all item prices × quantity.
+2. Compare with total.",Total matches expected.,Total calculated correctly.,Pass,
+TC108,Remove item from cart,Cart has items,"1. Click Remove button.
+2. Observe cart.","Item disappears, count updates.",Works correctly.,Pass,
+TC109,Update item quantity,Cart has multiple items,"1. Increase quantity.
+2. Observe total.",Total price updates correctly.,Works as expected.,Pass,
+TC110,Checkout navigation,Items in cart,1. Click Checkout button.,Redirect to checkout page.,Redirects correctly.,Pass,
+TC111,Clear search input,Search done,1. Click X / clear button in search bar.,"Text clears, all products show.",Clear button not working.,Fail,Bug003
+TC112,Verify no duplicate products,Search results visible,"1. Scroll through product list.
+2. Observe name, color, price.",No duplicates should appear.,2 duplicates found; color/price differ.,Fail,Bug006
+TC113,Verify Shop dropdown options,User on homepage,"1. Click Shop button.
+2. Observe dropdown.","Show Men, Women, Kids options.",Kids missing.,Fail,Bug004
+TC114,Verify navigating Men category,Dropdown visible,1. Click Men option.,Navigate to Men category page.,Works correctly.,Pass,
+TC115,Verify navigating Women category,Dropdown visible,1. Click Women option.,Navigate to Women category page.,Works correctly.,Pass,
+TC116,Verify Shop navigation after search,Search performed,"1. Search “Nike”.
+2. Click Shop button.",Go to Shop category correctly.,Navigates correctly.,Pass,

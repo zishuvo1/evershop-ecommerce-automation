@@ -1,0 +1,89 @@
+Test Case ID,Test Scenario,Pre-condition,Test Steps,Expected Result,Actual Result,Status,Comments
+TC001,Verify Search bar is visible on homepage,User on homepage,"1. Open https://demo.evershop.io/.
+2. Wait until the homepage loads fully.
+3. Look at the top-right section of the screen.",Search bar should be visible on the top-right of homepage.,Search bar visible on top-right.,Pass,
+TC002,Verify Search bar placeholder text,User on homepage,"1. Open homepage.
+2. Look at the text inside search bar before typing.",It should show hint text like “Search products…”.,Hint text visible (“Search products…”).,Pass,
+TC003,Verify user can click inside Search bar,User on homepage,"1. Click on search bar.
+2. Observe cursor and try typing.","Cursor should appear, and typing should be possible.",Cursor visible and typing works.,Pass,
+TC004,Verify search with valid keyword (“Nike”),User on homepage,"1. Click search bar.
+2. Type “Nike”.
+3. Press Enter.",Products related to “Nike” should appear.,Nike-related products displayed.,Pass,
+TC005,Verify search with lowercase keyword (“nike”),User on homepage,"1. Click search bar.
+2. Type “nike”.
+3. Press Enter.",Same result as “Nike” (case-insensitive).,Same Nike products shown.,Pass,
+TC006,Verify search with mixed case (“NiKe”),User on homepage,"1. Type “NiKe”.
+2. Press Enter.",Should show same results (case-insensitive).,Same Nike results displayed.,Pass,
+TC007,Verify partial keyword search (“Nik”),User on homepage,"1. Type “Nik”.
+2. Press Enter.",Related Nike products should appear.,No products displayed.,Fail,Bug001
+TC008,Verify irrelevant keyword search (“abcdxyz”),User on homepage,"1. Type “abcdxyz”.
+2. Press Enter.",Should show message “No products found”.,“There is no product to display.” message shown.,Pass,
+TC009,Verify empty search (no text entered),User on homepage,"1. Keep search box empty.
+2. Press Enter.",Should either show all products or message “Please enter keyword”.,Redirects to homepage.,Pass,
+TC010,Verify special characters search (“@@@”),User on homepage,"1. Type “@@@”.
+2. Press Enter.","Should handle gracefully, not crash.",“There is no product to display.” message shown.,Pass,
+TC011,Verify numeric search (“123”),User on homepage,"1. Type “123”.
+2. Press Enter.",Should show results if any product matches SKU.,“There is no product to display.”,Pass,
+TC012,Verify search works via icon click,User on homepage,"1. Type “Nike”.
+2. Click search icon instead of Enter.",Should show same results as Enter key.,Nike results displayed.,Pass,
+TC013,Verify dynamic search suggestions,User on homepage,"1. Type first 2 letters “Ni”.
+2. Observe if suggestion dropdown appears.",Suggestion list should appear dynamically.,No suggestion appears.,Fail,Feature not implemented.
+TC014,Verify search field clears after navigation,Search performed,"1. Perform a search.
+2. Navigate to homepage.
+3. Observe search bar.",Search field should reset to blank.,Search field cleared automatically.,Pass,
+TC015,Verify page title updates after search,Search results loaded,"1. Search for “Nike”.
+2. Observe browser tab title.","Title should include search term (e.g., “Search: Nike”).",Title shows “Search: nike – Evershop”.,Pass,
+TC016,Verify URL updates after search,Search performed,"1. Perform a search for “Nike”.
+2. Observe URL.",URL should include query parameter like “?keyword=nike”.,URL shows “https://demo.evershop.io/search?keyword=nike”.,Pass,
+TC017,Verify search results contain keyword in product name,Search result visible,1. Check names of displayed products.,At least one product should include the keyword.,All products related to Nike shown.,Pass,
+TC018,Verify product images appear correctly,Search results visible,1. Observe each product card.,Product image should load without broken links.,All images displayed properly.,Pass,
+TC019,Verify product prices displayed,Search results visible,1. Observe product cards.,Each product should show price.,All products show prices.,Pass,
+TC020,Verify number of results shown,Search results visible,1. Observe top/bottom of results page.,Total number of results should appear.,10 products,Pass,result are not prpper visible
+TC021,Verify sorting filter,Sorting filter available,"1. Apply “Price: Low to High”.
+2. Observe order.",Product list should sort by price ascending.,Sorting option not a proper way to visible,Fail,"result are not prpper visible
+(Bug005)"
+TC022,Verify adding first product (Nike React) to cart,“Nike react” searched,"1. Click first Nike React item.
+2. Choose a size.
+3. Click “Add to Cart”.",Product should be added successfully.,Item added to cart successfully.,Pass,
+TC023,Verify correct colour is displayed and added to cart when selecting Size M + Pink,“Nike React” product available and searchable,"1. Search for “Nike React”.
+2. Click first “Nike React” product.
+3. Select Size M.
+4. Select Colour Pink.
+5. Click “Add to Cart”.
+6. Open Cart and verify details.",Product should appear in Cart with Size = M and Colour = Pink exactly as selected.,Product in Cart shows Size = M but Colour = Black instead of Pink.,Fail,Bug002
+TC024,Verify Cart updates item count,Items added,1. Check cart icon after adding items.,Count should match number of items added.,Count updates correctly.,Pass,
+TC025,Verify Cart icon clickable,User on any page,1. Click on Cart icon.,Should open cart summary page.,Cart page opens correctly.,Pass,
+TC026,Verify Cart shows all variants,Products added,"1. Open cart page.
+2. Check all added products.",All color/size variants visible.,All added items visible.,Pass,
+TC027,Verify removing item from cart,Cart has items,1. Click “Remove” button beside item.,Item should disappear from list.,Item removed successfully.,Pass,
+TC028,Verify updating quantity,Cart has multiple items,"1. Click + to increase quantity.
+2. Observe price update.",Total price updates accordingly.,Works as expected.,Pass,
+TC029,Verify total price calculation,Items added,"1. Compare subtotal + quantity.
+2. Verify total price.",Total = Sum of (price × qty).,Total calculated correctly.,Pass,
+TC030,Verify navigating to checkout,Items in cart,1. Click “Checkout” button.,Should redirect to checkout page.,Redirects to checkout.,Pass,
+TC031,Verify add-to-cart from search results,Search results visible,1. Click “Add to Cart” ,Product added without opening details.,Product added without opening details.,Pass,
+TC032,Verify search performance,Homepage loaded,1. Measure time from Enter to results.,Should load within 3 seconds.,Loads in ~1.25 s.,Pass,
+TC033,Verify search from product page,On product details page,"1. Go to product page.
+2. Type “Nike”.
+3. Press Enter.",Should redirect to search result page.,Redirects to correct search page.,Pass,
+TC034,Verify search persistence after navigation,Search results visible,"1. Perform search.
+2. Navigate away.
+3. Return to search.",Previous keyword retained.,Previous keyword retained.,Pass,
+TC035,Verify search in mobile view,Mobile responsive mode,"1. Open site in mobile view.
+2. Perform search.",Results should show correctly.,Works correctly on mobile.,Pass,
+TC036,Verify add-to-cart after repeated searches,Perform multiple searches,"1. Search several times.
+2. Add product after each search.",Cart should update each time.,Works fine for repeated searches.,Pass,
+TC037,Verify clearing search input,Search done,1. Click “X” or clear button.,"Text should clear, all products shown.",Clear button r not hear,Fail,Bug003
+TC038,Verify duplicate products,Search results visible,1. Scroll through product list.,No duplicates should appear.,2 duplicates found. but product color and prize not same,Fail,Bug006
+TC039,Verify browser back button,Search performed,1. Press browser “Back”.,Should return to previous page properly.,"Works fine, returns to home.",Pass,
+TC040,Verify UTF-8 character search,Homepage loaded,"1. Type “niqué”.
+2. Press Enter.",Should handle gracefully.,"No crash, handled fine.",Pass,
+TC041,Verify “Shop” button visible,User on homepage,"1. Open homepage.
+2. Observe top navigation bar.",“Shop” button visible at top.,Visible.,Pass,
+TC042,Verify clicking “Shop” shows options,User on homepage,1. Click “Shop” button.,Dropdown with options should open.,Dropdown opens.,Pass,
+TC043,Verify “Shop” dropdown options,User clicked “Shop”,1. Observe menu list.,"Should show “Men”, “Women”, and “Kids”.","Shows “Men”, “Women”.",Pass,Kids missing.
+TC044,Verify navigation to “Men” page,Dropdown visible,1. Click “Men” option.,Navigate to Men’s category.,Works fine.,Pass,
+TC045,Verify navigation to “Women” page,Dropdown visible,1. Click “Women” option.,Navigate to Women’s category.,Works fine.,Pass,
+TC046,Verify navigation to “Kids” page,Dropdown visible,1. Click “Kids” option.,Should open Kids category page.,Not available.,Fail,Option missing. (Bug004)
+TC047,Verify “Shop” navigation after search,Search performed,"1. Perform search “Nike”.
+2. Click “Shop”.",Should go to Shop category view correctly.,Navigates correctly to Shop category.,Pass,

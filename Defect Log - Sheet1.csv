@@ -1,0 +1,10 @@
+Defect ID,Summary,Module,Severity,Steps to Reproduce,Expected,Actual,Status
+Bug002,Color mismatch for Size M + Pink,Cart/UI,Medium,"1. Search “Nike React”
+2. Select Size M + Pink
+3. Add to Cart",Color Pink,Cart shows Black,Open
+Bug003,Clear search button not working,Search/UI,Low,"1. Perform search
+2. Click X / clear button",Search field clears,Button not present,Open
+Bug004,Kids option missing in Shop dropdown,Navigation/UI,Medium,"1. Click Shop
+2. Observe dropdown","Show Men, Women, Kids",Kids missing,Open
+Bug006,Duplicate products in search,Search/UI,Medium,"1. Search Nike
+2. Scroll results",No duplicates,2 duplicates found,Open
